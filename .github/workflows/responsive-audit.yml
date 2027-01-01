@@ -59,7 +59,6 @@ jobs:
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
-          AUDIT_LABEL=before node /tmp/edsther-audit/audit.cjs
           cat >> /tmp/edsther-audit-site/style.css <<'CSS'
           /* Responsive refinement only: no desktop changes above 1100px. */
           @media (max-width:1100px){
@@ -185,8 +184,37 @@ jobs:
            .career-card{grid-template-columns:minmax(0,1fr) 80px}
            .career-text{padding:12px}
           }
+          /* Fine-tune after real 360px and 390px visual tests. */
+          @media (max-width:800px){
+           .partner-textlinks>.sponsor-cta{font-size:13px;padding:12px 14px;min-height:48px;line-height:1.35}
+           #story .split-photo img{aspect-ratio:3/2;object-fit:contain;background:#101013}
+           .goals-photo{width:min(100%,236px);height:auto;max-height:420px;aspect-ratio:auto;margin:16px auto 20px;object-fit:contain}
+          }
+          @media (max-width:650px){
+           .nav.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:8px}
+           .nav>.sponsor-cta{min-width:0;max-width:100%;overflow-wrap:normal;line-height:1.2}
+           .nav>.brand strong{font-size:22px}
+           .nav>.lang{min-width:0}
+           .nav>.lang a{padding:5px 5px}
+           .coach-inner img{width:100%;max-height:220px;aspect-ratio:16/10;object-fit:cover;object-position:center 20%}
+           .brand-sponsor{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);min-height:0;align-items:stretch}
+           .brand-sponsor .sponsor-photo-link{height:auto;max-height:none;align-self:stretch}
+           .brand-sponsor .sponsor-photo-link .brand-sponsor-photo{height:100%;width:100%;object-fit:contain}
+           .brand-sponsor-text{padding:14px;gap:10px}
+           .brand-sponsor-text h3{font-size:29px;overflow-wrap:normal}
+           .brand-sponsor-text .button{width:100%;min-height:44px;padding:8px 10px;justify-content:center;text-align:center}
+           .brand-sponsor-text .brand-lockup img{width:100%;height:auto;max-height:58px;max-width:145px}
+          }
+          @media (max-width:370px){
+           .nav>.brand strong{font-size:21px}
+           .nav>.lang{gap:3px}
+           .nav>.lang a{padding:5px 4px;gap:3px}
+           .nav>.sponsor-cta{font-size:12px;padding:6px 6px}
+           .brand-sponsor-text{padding:12px}
+           .brand-sponsor-text h3{font-size:26px}
+          }
           CSS
-          AUDIT_LABEL=after node /tmp/edsther-audit/audit.cjs
+          AUDIT_LABEL=final node /tmp/edsther-audit/audit.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
